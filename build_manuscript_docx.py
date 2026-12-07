@@ -10,7 +10,7 @@ from docx.shared import Cm, Inches, Pt, RGBColor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIG = os.path.join(HERE, "figures")
-OUT = os.path.join(HERE, "Attenuation_Robust_Residual_Restoration_Conference_Paper.docx")
+OUT = os.path.join(HERE, "Attenuation_Robust_Residual_Restoration.docx")
 
 NAVY = RGBColor(0x1F, 0x3A, 0x5F)
 RULE = "1F4E79"
@@ -373,7 +373,7 @@ def build():
         add_text(paragraph, item, size=10)
 
     heading(document, "Data and code statement")
-    body(document, "The frozen backbone is the epoch-29 E-URM checkpoint in Underwater-Image-Enhanncement-and-Restoration-main. This conference study is kept in the separate folder Conference-Paper-TRR. Training and evaluation are implemented in run_trr_experiment.py. Measured tables are stored in runs/results.json, uieb_test_metrics.csv, depth_sweep.csv, challenge60_noref.csv, and euvp_dark60_noref.csv. The tested heads are runs/trr.pt at epoch 7 and runs/residual_only.pt at epoch 8. UIEB, Challenge-60, and EUVP are used under their published dataset terms. This manuscript reports one CPU run at seed 2026.", first=False)
+    body(document, "The frozen backbone is the epoch-29 E-URM checkpoint in Underwater-Image-Enhanncement-and-Restoration-main. This study is kept in the separate folder Underwater-attenuation-residual-restoration. Training and evaluation are implemented in run_trr_experiment.py. Measured tables are stored in runs/results.json, uieb_test_metrics.csv, depth_sweep.csv, challenge60_noref.csv, and euvp_dark60_noref.csv. The tested heads are runs/trr.pt at epoch 7 and runs/residual_only.pt at epoch 8. UIEB, Challenge-60, and EUVP are used under their published dataset terms. This manuscript reports one CPU run at seed 2026.", first=False)
 
     document.save(OUT)
     print(OUT)

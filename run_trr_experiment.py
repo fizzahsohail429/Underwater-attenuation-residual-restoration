@@ -539,7 +539,7 @@ def evaluate(model, gate_head, plain_head, transform, device):
     with open(os.path.join(RUN, "results.json"), "w", encoding="utf-8") as handle:
         json.dump(summary, handle, indent=2)
     make_figures(paired_rows, depth_rows, challenge_rows, examples, summary)
-    print("Results written to Conference-Paper-TRR/runs/results.json", flush=True)
+    print("Results written to Underwater-attenuation-residual-restoration/runs/results.json", flush=True)
     return summary
 
 

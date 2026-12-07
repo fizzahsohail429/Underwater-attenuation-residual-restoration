@@ -76,7 +76,7 @@ Training sees only \(d\in\{0.4,0.8\}\), applied to the 712 training references, 
 
 ### 4.1. Protocol
 
-The UIEB filename split is the locked Sensors split: 712 train, 89 validation, 89 test, seed 2026. Pairing is by filename stem against `reference-890`. Challenge-60 contributes 60 images and no reference. From EUVP underwater-dark `trainA` (1,478 frames, no local reference folder), 60 paths are drawn without replacement with seed 2026 and written to `Conference-Paper-TRR/runs/euvp_dark_sample60.txt`.
+The UIEB filename split is the locked Sensors split: 712 train, 89 validation, 89 test, seed 2026. Pairing is by filename stem against `reference-890`. Challenge-60 contributes 60 images and no reference. From EUVP underwater-dark `trainA` (1,478 frames, no local reference folder), 60 paths are drawn without replacement with seed 2026 and written to `Underwater-attenuation-residual-restoration/runs/euvp_dark_sample60.txt`.
 
 The optimizer is AdamW with learning rate \(10^{-3}\) and weight decay \(10^{-4}\), batch size 8, for 8 epochs, on CPU. The gated head is the epoch-7 checkpoint (validation loss 0.0611). The residual-only head is the epoch-8 checkpoint (validation loss 0.0605). PSNR and SSIM follow the Sensors definitions: peak 1, SSIM with an 11×11 Gaussian window, \(\sigma=1.5\), \(C_1=0.0001\), \(C_2=0.0009\), valid convolution, and the mean of the three RGB channels [8]. UIQM follows Panetta, Gao, and Agaian with weights 0.0282, 0.2953, and 0.6765 [5]. UCIQE follows Yang and Sowmya with weights 0.4680, 0.2745, and 0.2576 [6]. Paired changes use a 100,000-draw bootstrap over images, seed 2026, and the 2.5 and 97.5 percentiles.
 
@@ -193,9 +193,9 @@ A 135,832-parameter residual head, trained on frozen E-URM outputs with a format
 
 ## Reproducibility
 
-- Conference folder: `Conference-Paper-TRR` (sibling of the original project folder)
-- Script: `Conference-Paper-TRR/run_trr_experiment.py`
+- Project folder: `Underwater-attenuation-residual-restoration` (sibling of the original project folder)
+- Script: `Underwater-attenuation-residual-restoration/run_trr_experiment.py`
 - Frozen weights: `Underwater-Image-Enhanncement-and-Restoration-main/zenodo_deposit/e-urm_epoch29_best_val_psnr.pt`
-- Tables: `Conference-Paper-TRR/runs/results.json`, `uieb_test_metrics.csv`, `depth_sweep.csv`, `challenge60_noref.csv`, `euvp_dark60_noref.csv`
-- Heads: `Conference-Paper-TRR/runs/trr.pt` (epoch 7), `Conference-Paper-TRR/runs/residual_only.pt` (epoch 8)
-- Figures: `Conference-Paper-TRR/figures/`
+- Tables: `Underwater-attenuation-residual-restoration/runs/results.json`, `uieb_test_metrics.csv`, `depth_sweep.csv`, `challenge60_noref.csv`, `euvp_dark60_noref.csv`
+- Heads: `Underwater-attenuation-residual-restoration/runs/trr.pt` (epoch 7), `Underwater-attenuation-residual-restoration/runs/residual_only.pt` (epoch 8)
+- Figures: `Underwater-attenuation-residual-restoration/figures/`
